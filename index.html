@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Lumière: Polite Requests &amp; Offers</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & WARM EUROPEAN BISTRO PALETTE
+       ========================================================================== */
+    :root {
+      --bg-cream: #fbf7f0;
+      --bg-paper: #fffdf9;
+      --bg-warm: #f3eadc;
+      --coffee-dark: #2c1e16;
+      --coffee-med: #5c4334;
+      --coffee-light: #8c705f;
+      --terracotta: #8B2635;
+      --terracotta-hover: #6e1c28;
+      --terracotta-soft: #f7e6e9;
+      --emerald: #236b53;
+      --emerald-soft: #e0f2ec;
+      --gold: #C59B27;
+      --gold-soft: #fcf1d6;
+      --danger: #b83232;
+      --danger-soft: #fbe6e6;
+      --border-soft: #e5d8c5;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 12px rgba(44, 30, 22, 0.08);
+      --shadow-md: 0 10px 28px rgba(44, 30, 22, 0.12);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--border-soft) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--coffee-dark);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       HEADER & PROGRESS BAR
+       ========================================================================== */
+    header {
+      background: var(--bg-paper);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--terracotta), #e07a5f);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(209, 96, 61, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--coffee-dark);
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--coffee-light);
+      font-weight: 500;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .stat-pill.stars {
+      background: var(--gold-soft);
+      border-color: #f0d492;
+      color: #7d5306;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 10px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), #359474);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--coffee-med);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & ROUNDED BUTTONS
+       ========================================================================== */
+    main {
+      max-width: 1140px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 44px;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta), #e06d4b);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(209, 96, 61, 0.32);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--terracotta-hover), var(--terracotta));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(209, 96, 61, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #2e8568);
+      box-shadow: 0 6px 18px rgba(35, 107, 83, 0.3);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1b5743, var(--emerald));
+    }
+
+    .btn-secondary {
+      background: var(--bg-warm);
+      color: var(--coffee-dark);
+      border: 2px solid var(--border-soft);
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: #e8dcc8;
+    }
+
+    /* ==========================================================================
+       WELCOME SCREEN
+       ========================================================================== */
+    .welcome-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      max-width: 740px;
+      margin: 16px auto;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-card h2 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+      color: var(--coffee-dark);
+    }
+
+    .welcome-card > p {
+      color: var(--coffee-med);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .rule-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .rule-box .rule-tag {
+      font-weight: 800;
+      color: var(--terracotta);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .rule-box p {
+      font-size: 0.85rem;
+      color: var(--coffee-med);
+    }
+
+    /* ==========================================================================
+       GAME ARENA & DIALOGUE STAGE
+       ========================================================================== */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .scene-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .scene-badge {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .vocab-hint-note {
+      font-size: 0.82rem;
+      color: var(--coffee-light);
+      font-weight: 600;
+    }
+
+    .context-box {
+      background: var(--bg-warm);
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      color: var(--coffee-med);
+      font-weight: 500;
+    }
+
+    /* Themed Dialogue Icon Badge + Waiter Bubble (Clean rounded card, NO bottom text label) */
+    .waiter-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .topic-icon-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      background: var(--bg-warm);
+      border: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-icon-box.is-light-bg {
+      background: #ffffff;
+    }
+
+    .topic-icon-box img,
+    .topic-icon-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .topic-icon-box.is-stripped img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 6px 20px 20px 20px;
+      padding: 16px 18px;
+      flex: 1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .speaker-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .speech-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--coffee-dark);
+      line-height: 1.6;
+    }
+
+    /* Clickable Vocabulary Highlight */
+    .vocab-term {
+      background: var(--gold-soft);
+      border-bottom: 2px dashed var(--gold);
+      color: #6b4400;
+      padding: 1px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .vocab-term:hover,
+    .vocab-term.active {
+      background: var(--gold);
+      color: #fff;
+      border-bottom-color: transparent;
+    }
+
+    .vocab-toast {
+      min-height: 42px;
+      margin-bottom: 18px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      border: 1.5px solid #b8dfd2;
+      color: var(--emerald);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .vocab-toast.empty {
+      background: var(--bg-cream);
+      border-color: var(--border-soft);
+      color: var(--coffee-light);
+      font-weight: 500;
+    }
+
+    /* Options List — Rounded Pill Cards */
+    .options-prompt {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--coffee-med);
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-cream);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--coffee-dark);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #fff;
+      border-color: var(--terracotta);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-warm);
+      color: var(--coffee-med);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-content {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #134232;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #6e1919;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Feedback Box */
+    .feedback-panel {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      animation: fadeSlideUp 0.3s ease;
+      display: none;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--emerald-soft);
+      border: 2px solid var(--emerald);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--danger-soft);
+      border: 2px solid var(--danger);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-panel.is-correct .feedback-title {
+      color: var(--emerald);
+    }
+
+    .feedback-panel.is-wrong .feedback-title {
+      color: var(--danger);
+    }
+
+    .waiter-reaction {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--coffee-dark);
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+
+    .grammar-rule-note {
+      font-size: 0.9rem;
+      color: var(--coffee-med);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .next-btn-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE WALLET STAGE (LAYERED BACK -> FANNED BANKNOTES -> FRONT POCKET)
+       ========================================================================== */
+    .wallet-stage {
+      text-align: center;
+    }
+
+    .wallet-instruction {
+      background: var(--gold-soft);
+      border: 2px solid #f0d492;
+      color: #5e3e04;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .wallet-interactive-area {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 365px;
+      margin: 12px auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      user-select: none;
+      background: transparent;
+    }
+
+    /* Layer 1 (z-index: 1): Back rim of the leather wallet behind the fanned banknotes */
+    .wallet-back-layer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 380px;
+      height: 230px;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Layer 2 (z-index: 2): Banknotes fanned out and tucked INSIDE the wallet */
+    .banknotes-fan {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 360px;
+      height: 255px;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: transparent;
+    }
+
+    .banknote-card {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 152px;
+      height: 236px;
+      margin-left: -76px;
+      transform-origin: 50% 92%;
+      cursor: pointer;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      box-shadow: none;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Overlapping fan tucked inside the wallet pocket */
+    .banknote-card[data-value="100"] {
+      transform: translate(-44px, 14px) rotate(-17deg);
+      z-index: 2;
+    }
+
+    .banknote-card[data-value="10"] {
+      transform: translate(0px, 4px) rotate(0deg);
+      z-index: 3;
+    }
+
+    .banknote-card[data-value="5"] {
+      transform: translate(44px, 16px) rotate(17deg);
+      z-index: 4;
+    }
+
+    /* Tip Stage Fan (€100 removed; only €10 & €5 fanned inside the wallet) */
+    #tip-banknotes-fan .banknote-card[data-value="10"] {
+      transform: translate(-28px, 10px) rotate(-11deg);
+      z-index: 3;
+    }
+
+    #tip-banknotes-fan .banknote-card[data-value="5"] {
+      transform: translate(28px, 10px) rotate(11deg);
+      z-index: 4;
+    }
+
+    .banknote-card:hover:not(.pulled) {
+      filter: drop-shadow(0 12px 18px rgba(44, 30, 22, 0.34));
+      z-index: 7;
+    }
+
+    .banknote-card[data-value="100"]:hover:not(.pulled) {
+      transform: translate(-48px, -18px) rotate(-17deg) scale(1.05);
+    }
+
+    .banknote-card[data-value="10"]:hover:not(.pulled) {
+      transform: translate(0px, -28px) rotate(0deg) scale(1.05);
+    }
+
+    .banknote-card[data-value="5"]:hover:not(.pulled) {
+      transform: translate(48px, -16px) rotate(17deg) scale(1.05);
+    }
+
+    #tip-banknotes-fan .banknote-card[data-value="10"]:hover:not(.pulled) {
+      transform: translate(-32px, -22px) rotate(-11deg) scale(1.05);
+    }
+
+    #tip-banknotes-fan .banknote-card[data-value="5"]:hover:not(.pulled) {
+      transform: translate(32px, -22px) rotate(11deg) scale(1.05);
+    }
+
+    /* Pulled smoothly upward out of the wallet pocket */
+    .banknote-card.pulled {
+      transform: translate(0px, -98px) rotate(0deg) scale(1.1) !important;
+      z-index: 10;
+      filter: drop-shadow(0 18px 26px rgba(44, 30, 22, 0.4));
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translate(0px, 4px) rotate(0deg); }
+      25% { transform: translate(-8px, 4px) rotate(-4deg); }
+      50% { transform: translate(8px, 4px) rotate(4deg); }
+      75% { transform: translate(-5px, 4px) rotate(-2deg); }
+    }
+
+    .banknote-card.shake {
+      animation: gentleShake 0.36s ease;
+    }
+
+    .banknote-card img,
+    .banknote-card svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(-2px 3px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    /* Safe fallback when cross-origin pixel stripping is blocked by browser */
+    .banknote-card img.cors-fallback {
+      width: 120px;
+      height: 204px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(44, 30, 22, 0.25);
+    }
+
+    /* Layer 3 (z-index: 5): Front leather wallet pocket overlapping the lower 45% of banknotes */
+    .wallet-front-wrapper {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 380px;
+      height: 230px;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      clip-path: inset(16% 0 0 0 round 0 0 26px 26px);
+      filter: drop-shadow(0 14px 20px rgba(44, 30, 22, 0.34));
+    }
+
+    .wallet-back-layer img,
+    .wallet-back-layer svg,
+    .wallet-front-wrapper img,
+    .wallet-front-wrapper svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .script-dialogue-box {
+      background: #ffffff;
+      border: 2px solid var(--emerald);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 16px auto;
+      max-width: 520px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .script-dialogue-box.warning {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .script-role {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .script-dialogue-box.warning .script-role {
+      color: var(--danger);
+    }
+
+    .script-line {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+    }
+
+    /* ==========================================================================
+       CASH REGISTER STAGE (STAGE B)
+       ========================================================================== */
+    .cashier-stage {
+      text-align: center;
+    }
+
+    .change-hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-warm);
+      border: 2px solid var(--border-soft);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .change-math {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--coffee-med);
+    }
+
+    .change-counter-pill {
+      background: #fff;
+      border: 2px solid var(--emerald);
+      color: var(--emerald);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .cash-register-frame {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 16px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #14181d;
+      border: 3px solid var(--coffee-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cash-register-frame img,
+    .cash-register-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 6 COMPLETELY INVISIBLE, ROUNDED clickable hotspot buttons over the 6 banknote slots */
+    .drawer-hotspot {
+      position: absolute;
+      top: 32.5%;
+      height: 23.5%;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .drawer-hotspot:hover,
+    .drawer-hotspot:focus,
+    .drawer-hotspot:active {
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+    .slot-1 { left: 14.5%; width: 10.5%; transform: rotate(4deg); }
+    .slot-2 { left: 26.0%; width: 11.0%; transform: rotate(2deg); }
+    .slot-3 { left: 38.0%; width: 11.0%; transform: rotate(1deg); }
+    .slot-4 { left: 50.0%; width: 11.0%; transform: rotate(-1deg); }
+    .slot-5 { left: 62.0%; width: 11.0%; transform: rotate(-2deg); }
+    .slot-6 { left: 74.0%; width: 11.2%; transform: rotate(-4deg); }
+
+    @keyframes tapRipple {
+      0% { box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0.55); }
+      100% { box-shadow: inset 0 0 18px 8px rgba(255, 255, 255, 0); }
+    }
+
+    .drawer-hotspot.tapped {
+      animation: tapRipple 0.35s ease-out;
+    }
+
+    .change-tray {
+      background: var(--bg-cream);
+      border: 2px dashed var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 62px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tray-note-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+      animation: popIn 0.25s ease;
+    }
+
+    .tray-note-chip.v5 { background: #6e7f8d; }
+    .tray-note-chip.v10 { background: #c94c4c; }
+    .tray-note-chip.v20 { background: #3b7ea1; }
+    .tray-note-chip.v50 { background: #d97a38; }
+    .tray-note-chip.v100 { background: #4b8f48; }
+
+    .cashier-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       SIDEBAR: VIRTUAL ORDER RECEIPT
+       ========================================================================== */
+    .receipt-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .receipt-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terracotta),
+        var(--terracotta) 14px,
+        var(--emerald) 14px,
+        var(--emerald) 28px
+      );
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-header h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--coffee-dark);
+    }
+
+    .receipt-header span {
+      font-size: 0.78rem;
+      color: var(--coffee-light);
+      display: block;
+    }
+
+    .receipt-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 150px;
+      margin-bottom: 16px;
+    }
+
+    .receipt-empty {
+      text-align: center;
+      color: var(--coffee-light);
+      font-size: 0.86rem;
+      padding: 36px 10px;
+      border: 1.5px dashed var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      animation: popIn 0.3s ease;
+    }
+
+    .receipt-item-name {
+      font-weight: 700;
+      color: var(--coffee-dark);
+    }
+
+    .receipt-item-tag {
+      font-size: 0.72rem;
+      color: var(--coffee-light);
+      display: block;
+    }
+
+    .receipt-item-price {
+      font-weight: 800;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    .receipt-footer {
+      border-top: 2px dashed var(--border-soft);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--coffee-med);
+    }
+
+    .receipt-row.total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-top: 4px;
+    }
+
+    .cheatsheet-card {
+      margin-top: 16px;
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .cheatsheet-card h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-bottom: 8px;
+    }
+
+    .cheatsheet-card ul {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--coffee-med);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cheatsheet-card code {
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       VICTORY SUMMARY SCREEN
+       ========================================================================== */
+    .victory-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      max-width: 800px;
+      margin: 10px auto;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .victory-top {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .trophy-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin: 0 auto 14px;
+    }
+
+    .victory-top h2 {
+      font-size: 1.75rem;
+      color: var(--coffee-dark);
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    .summary-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 680px) {
+      .summary-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .summary-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--coffee-dark);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+    }
+
+    .phrases-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .phrases-list li {
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--emerald);
+      font-weight: 600;
+      color: var(--coffee-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER & PROGRESS -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🥐</div>
+        <div class="brand-text">
+          <h1>Café Lumière: Polite Requests &amp; Offers</h1>
+          <p>At the Restaurant • English A1–A2 Interactive Simulator</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span>📍 Stage:</span>
+          <span id="round-counter">0 / 11</span>
+        </div>
+        <div class="stat-pill stars">
+          <span>⭐ Politeness Stars:</span>
+          <span id="stars-counter">0 / 24</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+      <span class="progress-label" id="progress-percent">0%</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: WELCOME / BRIEFING -->
+    <section id="screen-welcome" class="welcome-card">
+      <span class="welcome-badge">Interactive Bistro Simulator • English A1–A2</span>
+      <h2>Welcome to Café Lumière! ☕</h2>
+      <p>
+        Imagine you are visiting a cozy European café with your friend. Complete <strong>8 dialogue situations</strong>, then open your <strong>wallet</strong> to pay the bill, take the <strong>cash register change</strong>, and leave a <strong>tip</strong>!
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <span class="rule-tag">1. I'd like (I would like)</span>
+          <p>Use this to order food and drinks politely instead of saying <em>"I want"</em>.</p>
+        </div>
+        <div class="rule-box">
+          <span class="rule-tag">2. Could I / Can I...?</span>
+          <p>Use this to ask for the menu, cutlery, napkins, or the bill.</p>
+        </div>
+        <div class="rule-box">
+          <span class="rule-tag">3. Shall I / Shall we...?</span>
+          <p>Use this to offer help or suggest sharing food with your friend.</p>
+        </div>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--emerald); font-weight: 700; margin-bottom: 22px;">
+        💡 Tip: Click on any <span class="vocab-term" style="cursor:default;">highlighted word</span> in the waiter's speech to see its simple English meaning!
+      </p>
+
+      <button class="btn-primary" id="btn-start">
+        <span>Enter the Café</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAME ARENA (DIALOGUES + PAYMENT MINI-GAMES) -->
+    <section id="screen-game" class="game-grid hidden">
+      <!-- Left Column: Dynamic Stage Card -->
+      <div class="stage-card">
+        <!-- SUB-VIEW 2A: DIALOGUE ROUNDS (1 to 8) -->
+        <div id="view-dialogue">
+          <div class="scene-header">
+            <span class="scene-badge" id="scene-badge">Round 1 of 8 • Table &amp; Menu</span>
+            <span class="vocab-hint-note">👆 Click yellow words for meaning</span>
+          </div>
+
+          <div class="context-box" id="scene-context">
+            Situation: You enter a cozy café for dinner with your friend.
+          </div>
+
+          <div class="waiter-row">
+            <div class="topic-icon-box" id="topic-icon-box"></div>
+            <div class="speech-bubble">
+              <span class="speaker-name" id="speaker-name">Waiter</span>
+              <div class="speech-text" id="waiter-speech"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Vocabulary Definition Toast -->
+          <div class="vocab-toast empty" id="vocab-toast">
+            <span id="vocab-toast-text">Click on any highlighted word above to see its simple definition.</span>
+          </div>
+
+          <div class="options-prompt">Choose the best and most polite response:</div>
+          <div class="options-list" id="options-list"></div>
+
+          <!-- Instant Feedback Panel -->
+          <div class="feedback-panel" id="feedback-panel">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div class="waiter-reaction" id="waiter-reaction"></div>
+            <div class="grammar-rule-note" id="grammar-rule-note"></div>
+            <div class="next-btn-wrap">
+              <button class="btn-primary btn-emerald" id="btn-next">
+                <span id="btn-next-label">Next Round</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2B: WALLET SCENE 1 (PAYING THE €45 BILL) -->
+        <div id="view-wallet-pay" class="wallet-stage hidden">
+          <div class="scene-header">
+            <span class="scene-badge">Finale Stage 1 • Open Your Wallet</span>
+            <span class="vocab-hint-note">💶 Total Bill: €45.00</span>
+          </div>
+
+          <div class="wallet-instruction" id="wallet-pay-prompt">
+            Your bill is <strong>€45.00</strong>. Click on a banknote peeking out of your wallet to take it out and pay!
+          </div>
+
+          <div class="wallet-interactive-area">
+            <!-- Back layer of wallet behind the banknotes -->
+            <div class="wallet-back-layer">
+              <img
+                class="drive-asset"
+                data-drive-id="1lOhgX6Q2XQcO9vyDMDVp5zfSVEaL7ht4"
+                data-strip-mode="black"
+                data-fallback="wallet"
+                alt=""
+              />
+            </div>
+
+            <div class="banknotes-fan" id="pay-banknotes-fan">
+              <!-- €100 Euro Banknote -->
+              <div class="banknote-card" data-value="100" role="button" tabindex="0" aria-label="100 Euro note">
+                <img
+                  class="drive-asset"
+                  data-drive-id="13I8j_H71smtDiEY9zZHWxZ71lPj0I227"
+                  data-strip-mode="black"
+                  data-fallback="note100"
+                  alt="100 Euro banknote"
+                />
+              </div>
+
+              <!-- €10 Euro Banknote -->
+              <div class="banknote-card" data-value="10" role="button" tabindex="0" aria-label="10 Euro note">
+                <img
+                  class="drive-asset"
+                  data-drive-id="1g3m4dxljQ7-UkvPNUKNX7jNn0BurEJVr"
+                  data-strip-mode="black"
+                  data-fallback="note10"
+                  alt="10 Euro banknote"
+                />
+              </div>
+
+              <!-- €5 Euro Banknote -->
+              <div class="banknote-card" data-value="5" role="button" tabindex="0" aria-label="5 Euro note">
+                <img
+                  class="drive-asset"
+                  data-drive-id="1ZkzmdnhB7BFLTiuGUe-0_wxQO_UCuM7I"
+                  data-strip-mode="black"
+                  data-fallback="note5"
+                  alt="5 Euro banknote"
+                />
+              </div>
+            </div>
+
+            <!-- Front pocket flap of the leather wallet overlapping the lower half of the banknotes -->
+            <div class="wallet-front-wrapper">
+              <img
+                class="drive-asset"
+                data-drive-id="1lOhgX6Q2XQcO9vyDMDVp5zfSVEaL7ht4"
+                data-strip-mode="black"
+                data-fallback="wallet"
+                alt="Leather wallet"
+              />
+            </div>
+          </div>
+
+          <div id="wallet-pay-script" class="script-dialogue-box hidden">
+            <span class="script-role" id="wallet-pay-role">You (Guest)</span>
+            <div class="script-line" id="wallet-pay-line"></div>
+          </div>
+
+          <div id="wallet-pay-action" class="hidden" style="margin-top: 14px;">
+            <button class="btn-primary btn-emerald" id="btn-hand-100">
+              <span>Give €100 to Waiter</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2C: CASH REGISTER SCENE (GIVING €55 CHANGE) -->
+        <div id="view-cashier" class="cashier-stage hidden">
+          <div class="scene-header">
+            <span class="scene-badge">Finale Stage 2 • Cash Register Change</span>
+            <span class="vocab-hint-note">🧮 €100.00 − €45.00 = €55.00</span>
+          </div>
+
+          <div class="wallet-instruction">
+            The bill is <strong>€45.00</strong> and you paid <strong>€100.00</strong>. Click the notes in the cash register to take <strong>€55.00 change</strong>!
+          </div>
+
+          <div class="change-hud-bar">
+            <span class="change-math">Bill: €45.00 | Paid: €100.00 | Change Needed: €55.00</span>
+            <span class="change-counter-pill" id="change-counter-pill">Your Change: €0.00</span>
+          </div>
+
+          <div class="cash-register-frame">
+            <!-- User's Cash Register Asset (Google Drive Asset + SVG Fallback) -->
+            <img
+              class="drive-asset"
+              data-drive-id="1TznZfYOvqvBCksv0Hz6gwP6RZSFEET73"
+              data-strip-mode="none"
+              data-fallback="cashier"
+              alt="Open cash register drawer"
+            />
+
+            <!-- 6 COMPLETELY INVISIBLE, ROUNDED Interactive Hotspot Buttons matching the 6 drawer compartments -->
+            <button type="button" class="drawer-hotspot slot-1" data-note="5" aria-label="Select 5 Euro note"></button>
+            <button type="button" class="drawer-hotspot slot-2" data-note="10" aria-label="Select 10 Euro note"></button>
+            <button type="button" class="drawer-hotspot slot-3" data-note="10" aria-label="Select 10 Euro note"></button>
+            <button type="button" class="drawer-hotspot slot-4" data-note="20" aria-label="Select 20 Euro note"></button>
+            <button type="button" class="drawer-hotspot slot-5" data-note="50" aria-label="Select 50 Euro note"></button>
+            <button type="button" class="drawer-hotspot slot-6" data-note="100" aria-label="Select 100 Euro note"></button>
+          </div>
+
+          <div class="change-tray" id="change-tray">
+            <span style="color: var(--coffee-light); font-size: 0.86rem;">Click the banknotes in the cash register above to collect €55.00 change...</span>
+          </div>
+
+          <div id="cashier-feedback" class="script-dialogue-box hidden">
+            <span class="script-role" id="cashier-feedback-role">Cashier</span>
+            <div class="script-line" id="cashier-feedback-line"></div>
+          </div>
+
+          <div class="cashier-controls">
+            <button type="button" class="btn-secondary" id="btn-reset-change">Reset Change</button>
+            <button type="button" class="btn-primary btn-emerald" id="btn-confirm-change">Confirm €55.00 Change</button>
+            <button type="button" class="btn-primary hidden" id="btn-to-tip">
+              <span>Next: Leave a Tip</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2D: WALLET SCENE 2 (LEAVING A TIP — €100 COMPLETELY REMOVED) -->
+        <div id="view-wallet-tip" class="wallet-stage hidden">
+          <div class="scene-header">
+            <span class="scene-badge">Finale Stage 3 • Leaving a Tip</span>
+            <span class="vocab-hint-note">💛 Service included: NO</span>
+          </div>
+
+          <div class="wallet-instruction">
+            Service is not included! Pull out a <strong>€5</strong> or <strong>€10</strong> note from your wallet to leave a tip.
+          </div>
+
+          <div class="wallet-interactive-area">
+            <!-- Back layer of wallet behind the banknotes -->
+            <div class="wallet-back-layer">
+              <img
+                class="drive-asset"
+                data-drive-id="1lOhgX6Q2XQcO9vyDMDVp5zfSVEaL7ht4"
+                data-strip-mode="black"
+                data-fallback="wallet"
+                alt=""
+              />
+            </div>
+
+            <div class="banknotes-fan" id="tip-banknotes-fan">
+              <!-- €10 Euro Banknote -->
+              <div class="banknote-card" data-value="10" role="button" tabindex="0" aria-label="10 Euro note">
+                <img
+                  class="drive-asset"
+                  data-drive-id="1g3m4dxljQ7-UkvPNUKNX7jNn0BurEJVr"
+                  data-strip-mode="black"
+                  data-fallback="note10"
+                  alt="10 Euro banknote"
+                />
+              </div>
+
+              <!-- €5 Euro Banknote -->
+              <div class="banknote-card" data-value="5" role="button" tabindex="0" aria-label="5 Euro note">
+                <img
+                  class="drive-asset"
+                  data-drive-id="1ZkzmdnhB7BFLTiuGUe-0_wxQO_UCuM7I"
+                  data-strip-mode="black"
+                  data-fallback="note5"
+                  alt="5 Euro banknote"
+                />
+              </div>
+            </div>
+
+            <!-- Front pocket flap of the leather wallet overlapping the lower half of the banknotes -->
+            <div class="wallet-front-wrapper">
+              <img
+                class="drive-asset"
+                data-drive-id="1lOhgX6Q2XQcO9vyDMDVp5zfSVEaL7ht4"
+                data-strip-mode="black"
+                data-fallback="wallet"
+                alt="Leather wallet"
+              />
+            </div>
+          </div>
+
+          <div id="wallet-tip-script" class="script-dialogue-box hidden">
+            <span class="script-role" id="wallet-tip-role">You (Guest)</span>
+            <div class="script-line" id="wallet-tip-line"></div>
+          </div>
+
+          <div id="wallet-tip-finish" class="hidden" style="margin-top: 14px;">
+            <button class="btn-primary btn-emerald" id="btn-finish-game">
+              <span>Finish &amp; Review Polite Phrases</span>
+              <span>🏆</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Virtual Receipt & Grammar Cheat Sheet -->
+      <aside>
+        <div class="receipt-card">
+          <div class="receipt-header">
+            <h3>My Order Receipt</h3>
+            <span>Café Lumière • Table #4</span>
+          </div>
+
+          <ul class="receipt-items" id="receipt-items">
+            <li class="receipt-empty">
+              Your receipt is empty.<br />Order food and drinks in the dialogue! 🍽️
+            </li>
+          </ul>
+
+          <div class="receipt-footer">
+            <div class="receipt-row">
+              <span>Service included:</span>
+              <span id="receipt-service-status">NO (Tip optional)</span>
+            </div>
+            <div class="receipt-row" id="receipt-tip-row" style="display: none;">
+              <span>Waiter tip:</span>
+              <span id="receipt-tip-amount">€0.00</span>
+            </div>
+            <div class="receipt-row total">
+              <span>TOTAL BILL:</span>
+              <span id="receipt-total">€0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cheatsheet-card">
+          <h4>📌 Polite Phrases Cheat Sheet</h4>
+          <ul>
+            <li><code>I'd like + noun / to V</code> — polite desire</li>
+            <li><code>Could I / Can I + V?</code> — polite request</li>
+            <li><code>Shall I + V?</code> — offer to help</li>
+            <li><code>Shall we + V?</code> — suggestion together</li>
+            <li><code>Keep the change!</code> — leaving a tip</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SCREEN 3: VICTORY SUMMARY -->
+    <section id="screen-victory" class="victory-card hidden">
+      <div class="victory-top">
+        <div class="trophy-circle">🏆</div>
+        <h2>Amazing Job! Dinner Was a Success!</h2>
+        <p style="color: var(--coffee-med);">You ordered politely, paid the bill, counted the change, and left a generous tip!</p>
+        <div class="rank-badge" id="final-rank-badge">Score: 24 / 24 Stars</div>
+      </div>
+
+      <div class="summary-columns">
+        <div class="summary-box">
+          <h3>🧾 Your Final Receipt</h3>
+          <ul class="receipt-items" id="victory-receipt-list" style="min-height: auto; margin-bottom: 10px;"></ul>
+          <div class="receipt-row" style="font-weight: 700;">
+            <span>Meal Total:</span>
+            <span>€45.00</span>
+          </div>
+          <div class="receipt-row" style="font-weight: 700; color: var(--emerald);">
+            <span>Tip Left:</span>
+            <span id="victory-tip-price">€5.00</span>
+          </div>
+          <div class="receipt-row total" style="border-top: 1.5px dashed var(--border-soft); padding-top: 8px;">
+            <span>Total Paid:</span>
+            <span id="victory-grand-total">€50.00</span>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>💬 Polite Phrases You Practiced</h3>
+          <ul class="phrases-list" id="victory-phrases-list"></ul>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <button class="btn-primary" id="btn-restart">
+          <span>🔄 Play Again</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       GOOGLE DRIVE ASSET MAP & SAFE PIXEL-LEVEL BACKGROUND STRIPPER
+       ========================================================================== */
+    const DRIVE_ASSETS = {
+      waiter: { id: "11p1klcMFgX6M0un88mzTUKGibe1KDUDo", stripMode: "black" },
+      beverage: { id: "1_J6G1CHi-GbtK519RMqKRUgIdzaGPe2_", stripMode: "white" },
+      starter: { id: "1iU7nKhhw2fiHW8rIebXPYCwdl43_yJkS", stripMode: "black" },
+      main: { id: "1L0kj9awnrsNL8nhEnX4SR44wnzk5KRot", stripMode: "white" },
+      cutlery: { id: "13U67vkpivS1WF3K07FbwC_wpcp4TziAl", stripMode: "white" },
+      dessert: { id: "1RWucQR8JWOhGM3j2H6QuDXr7tKOj4jo8", stripMode: "black" },
+      coffee: { id: "17bp71mAwUoPd0z4anC2Y9cHO97eJuhug", stripMode: "white" },
+      cash: { id: "1D6QTdNhYgHtoQh9tQfo9CjCFmNdTzKOk", stripMode: "black" },
+      wallet: { id: "1lOhgX6Q2XQcO9vyDMDVp5zfSVEaL7ht4", stripMode: "black" },
+      note100: { id: "13I8j_H71smtDiEY9zZHWxZ71lPj0I227", stripMode: "black" },
+      note10: { id: "1g3m4dxljQ7-UkvPNUKNX7jNn0BurEJVr", stripMode: "black" },
+      note5: { id: "1ZkzmdnhB7BFLTiuGUe-0_wxQO_UCuM7I", stripMode: "black" },
+      cashier: { id: "1TznZfYOvqvBCksv0Hz6gwP6RZSFEET73", stripMode: "none" }
+    };
+
+    const FALLBACK_SVGS = {
+      waiter: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="19" r="10.5" fill="#f5cca8" stroke="#2c1e16" stroke-width="2.2"/><path d="M15 54c0-9.5 7.5-15.5 17-15.5S49 44.5 49 54" fill="#236b53" stroke="#2c1e16" stroke-width="2.2"/></svg>`,
+      beverage: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 15h26l-3.5 37h-19L19 15z" fill="#cde8f6" stroke="#2c1e16" stroke-width="2.4"/><path d="M20.5 27h23l-2.5 23h-18l-2.5-23z" fill="#7cc4eb"/></svg>`,
+      starter: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="35" rx="22" ry="7" fill="#f7c888" stroke="#2c1e16" stroke-width="2.2"/><path d="M11 35c0 10 9 17 21 17s21-7 21-17" fill="#8B2635" stroke="#2c1e16" stroke-width="2.2"/></svg>`,
+      main: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="38" rx="24" ry="13" fill="#fff" stroke="#2c1e16" stroke-width="2.4"/><path d="M19 36c4-5 16-6 24-1 2 1.5 1 5-2 6-7 2-17 2-22-1-2-1-2-3 0-4z" fill="#f07c56" stroke="#2c1e16" stroke-width="2"/></svg>`,
+      cutlery: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 12v40M41 12v40" stroke="#2c1e16" stroke-width="3" stroke-linecap="round"/></svg>`,
+      dessert: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 37h24l-3.5 18h-17L20 37z" fill="#dca364" stroke="#2c1e16" stroke-width="2"/><path d="M16.5 35.5c0-5 5.5-8 15.5-8s15.5 3 15.5 8" fill="#fffaf0" stroke="#2c1e16" stroke-width="2"/><circle cx="33" cy="18" r="6" fill="#d93232" stroke="#2c1e16" stroke-width="1.8"/></svg>`,
+      coffee: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="36" r="20" fill="#f5efe6" stroke="#8c705f" stroke-width="2"/><circle cx="30" cy="36" r="13" fill="#9c6438"/></svg>`,
+      cash: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="26" width="44" height="27" rx="6" fill="#8c4a27" stroke="#2c1e16" stroke-width="2.2"/></svg>`,
+      wallet: `<svg viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="26" width="364" height="196" rx="26" fill="#703819" stroke="#2e1407" stroke-width="5"/><rect x="18" y="36" width="344" height="176" rx="18" stroke="#e3ae78" stroke-width="2.2" stroke-dasharray="7 5"/></svg>`,
+      note100: `<svg viewBox="0 0 152 236" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="148" height="232" rx="12" fill="#5ca84c" stroke="#285920" stroke-width="3.5"/><text x="76" y="126" text-anchor="middle" fill="#163b11" font-family="Arial" font-weight="900" font-size="36">€100</text></svg>`,
+      note10: `<svg viewBox="0 0 152 236" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="148" height="232" rx="12" fill="#d65c54" stroke="#78231e" stroke-width="3.5"/><text x="76" y="126" text-anchor="middle" fill="#52120e" font-family="Arial" font-weight="900" font-size="38">€10</text></svg>`,
+      note5: `<svg viewBox="0 0 152 236" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="148" height="232" rx="12" fill="#7c8f9e" stroke="#364552" stroke-width="3.5"/><text x="76" y="126" text-anchor="middle" fill="#1f2a33" font-family="Arial" font-weight="900" font-size="40">€5</text></svg>`,
+      cashier: `<svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#13161a"/><path d="M72 136h456l42 252H30L72 136z" fill="#7c8794"/></svg>`
+    };
+
+    const strippedDataUrlCache = {};
+
+    /* Flood-fill + feathered edge alpha stripper; if CORS blocks pixel access, keep original <img> visible! */
+    function stripBackground(imgEl, mode, cacheKey) {
+      if (!mode || mode === "none") return;
+      const fullKey = `${cacheKey}_${mode}`;
+      if (strippedDataUrlCache[fullKey]) {
+        imgEl.src = strippedDataUrlCache[fullKey];
+        if (imgEl.parentElement && imgEl.parentElement.classList.contains("topic-icon-box")) {
+          imgEl.parentElement.classList.add("is-stripped");
+        }
+        return;
+      }
+
+      try {
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+        if (!w || !h) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0);
+
+        // Will throw SecurityError if browser blocks cross-origin pixel read — caught safely below
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const isTargetBg = (idx) => {
+          const r = data[idx];
+          const g = data[idx + 1];
+          const b = data[idx + 2];
+          if (mode === "black") {
+            return r < 45 && g < 45 && b < 45;
+          }
+          if (mode === "white") {
+            return r > 240 && g > 240 && b > 240;
+          }
+          return false;
+        };
+
+        const corners = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + (w - 1)) * 4];
+        const hasBgCorner = corners.some((idx) => data[idx + 3] > 180 && isTargetBg(idx));
+        if (!hasBgCorner) return;
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0;
+        let tail = 0;
+
+        const enqueue = (x, y) => {
+          const pos = y * w + x;
+          if (!visited[pos] && isTargetBg(pos * 4)) {
+            visited[pos] = 1;
+            queue[tail++] = pos;
+          }
+        };
+
+        for (let x = 0; x < w; x++) {
+          enqueue(x, 0);
+          enqueue(x, h - 1);
+        }
+        for (let y = 0; y < h; y++) {
+          enqueue(0, y);
+          enqueue(w - 1, y);
+        }
+
+        while (head < tail) {
+          const pos = queue[head++];
+          data[pos * 4 + 3] = 0;
+
+          const x = pos % w;
+          const y = (pos - x) / w;
+          if (x > 0) enqueue(x - 1, y);
+          if (x < w - 1) enqueue(x + 1, y);
+          if (y > 0) enqueue(x, y - 1);
+          if (y < h - 1) enqueue(x, y + 1);
+        }
+
+        // Feathered edge smoothing pass
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const pos = y * w + x;
+            if (visited[pos]) continue;
+            const hasTransparentNeighbor =
+              visited[pos - 1] || visited[pos + 1] || visited[pos - w] || visited[pos + w];
+            if (!hasTransparentNeighbor) continue;
+
+            const idx = pos * 4;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+
+            if (mode === "black" && r < 85 && g < 85 && b < 85) {
+              const lum = (r + g + b) / 3;
+              data[idx + 3] = Math.min(data[idx + 3], Math.round((lum / 85) * 210));
+            } else if (mode === "white" && r > 215 && g > 215 && b > 215) {
+              const lum = (r + g + b) / 3;
+              const factor = Math.max(0, (255 - lum) / 40);
+              data[idx + 3] = Math.min(data[idx + 3], Math.round(factor * 210));
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        const cleanUrl = canvas.toDataURL("image/png");
+        strippedDataUrlCache[fullKey] = cleanUrl;
+        imgEl.src = cleanUrl;
+        if (imgEl.parentElement && imgEl.parentElement.classList.contains("topic-icon-box")) {
+          imgEl.parentElement.classList.add("is-stripped");
+        }
+      } catch (e) {
+        // Keep the loaded Google Drive <img> visible with clean rounded framing instead of hiding it!
+        if (imgEl.closest(".banknote-card")) {
+          imgEl.classList.add("cors-fallback");
+        }
+      }
+    }
+
+    function bindDriveImage(imgEl) {
+      const fileId = imgEl.getAttribute("data-drive-id");
+      const fallbackKey = imgEl.getAttribute("data-fallback");
+      const stripMode = imgEl.getAttribute("data-strip-mode") || "none";
+      if (!fileId) return;
+
+      const primaryUrl = `https://lh3.googleusercontent.com/d/${fileId}`;
+      const secondaryUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+
+      let attempt = 0;
+      let corsTried = stripMode !== "none";
+
+      if (corsTried) {
+        imgEl.crossOrigin = "anonymous";
+      }
+
+      imgEl.onload = () => {
+        if (stripMode !== "none" && imgEl.crossOrigin === "anonymous") {
+          stripBackground(imgEl, stripMode, fileId);
+        }
+      };
+
+      imgEl.onerror = () => {
+        if (corsTried) {
+          // Retry without crossOrigin attribute so Google Drive image still renders reliably
+          corsTried = false;
+          imgEl.removeAttribute("crossorigin");
+          imgEl.src = primaryUrl;
+          return;
+        }
+        attempt += 1;
+        if (attempt === 1) {
+          imgEl.src = secondaryUrl;
+        } else if (fallbackKey && FALLBACK_SVGS[fallbackKey]) {
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = FALLBACK_SVGS[fallbackKey];
+          const svgEl = wrapper.firstElementChild;
+          if (svgEl && imgEl.parentNode) {
+            imgEl.parentNode.replaceChild(svgEl, imgEl);
+          }
+        }
+      };
+
+      imgEl.src = primaryUrl;
+    }
+
+    document.querySelectorAll("img.drive-asset").forEach(bindDriveImage);
+
+    /* ==========================================================================
+       A1–A2 SIMPLE ENGLISH VOCABULARY DEFINITIONS (CLICKABLE IN DIALOGUES)
+       ========================================================================== */
+    const VOCAB_GLOSSARY = {
+      "menu": "menu — a list of food and drinks you can order in a restaurant.",
+      "beverage": "beverage — any kind of drink (water, juice, coffee, or tea).",
+      "still water": "still water — water without gas bubbles.",
+      "sparkling water": "sparkling water — water with fizzy gas bubbles.",
+      "sold out": "sold out — all finished; none left to buy today.",
+      "starter": "starter — a small dish you eat before your main meal.",
+      "recommend": "recommend — to suggest a dish that is very good to try.",
+      "main course": "main course — the biggest and most important dish of a meal.",
+      "side dish": "side dish — a small dish (like vegetables or fries) served with your main meal.",
+      "allergic": "allergic (to) — when a food (like nuts) makes your body sick.",
+      "cutlery": "cutlery — the forks, knives, and spoons you eat with.",
+      "napkin": "napkin — a small piece of paper or cloth to wipe your hands and mouth.",
+      "dessert": "dessert — a sweet food (like cake) eaten at the end of a meal.",
+      "takeaway": "takeaway — food or a drink you buy to take outside with you.",
+      "bill": "bill — the paper showing how much money you must pay for your meal.",
+      "cash": "cash — paper money and coins.",
+      "by card": "by card — paying with your bank card instead of paper money."
+    };
+
+    /* ==========================================================================
+       8 DIALOGUE ROUNDS (TOTAL MEAL BILL = EXACTLY €45.00)
+       ========================================================================== */
+    const GAME_ROUNDS = [
+      {
+        id: 1,
+        badge: "Round 1 of 8 • Table & Menu",
+        iconKey: "waiter",
+        speaker: "Waiter",
+        context: "You and your friend enter Café Lumière. Ask politely for a table for two and the menu.",
+        speech: "Good evening and welcome to Café Lumière! How can I help you tonight?",
+        highlights: ["menu"],
+        receiptItem: { name: "Table for two", tag: "Seating", price: 0.00 },
+        options: [
+          {
+            text: "We want a table for two. Give us the menu now.",
+            correct: false,
+            waiterReaction: "“Oh... okay, follow me...” (The waiter looks surprised by the direct tone).",
+            explanation: "Saying 'We want' or 'Give us' sounds too strong in English. Use 'We'd like' and 'Could we have...?' to sound polite."
+          },
+          {
+            text: "Hello! Shall I have a table for two and the menu?",
+            correct: false,
+            waiterReaction: "“Excuse me? Do you work here?” (The waiter smiles politely).",
+            explanation: "We use 'Shall I...?' when we offer to help someone else. To ask for something for yourself, say 'Could we have...?' or 'We'd like...'."
+          },
+          {
+            text: "Good evening! We'd like a table for two, please. Could we have the menu?",
+            correct: true,
+            waiterReaction: "“Certainly! Right this way by the window. Here is your menu!”",
+            explanation: "Great job! 'We'd like' + 'Could we have...?' is the most polite and natural way to ask in a restaurant."
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: "Round 2 of 8 • Beverages",
+        iconKey: "beverage",
+        speaker: "Waiter",
+        context: "You sit at the table. Choose between still water and sparkling water politely.",
+        speech: "While you look at the menu, what beverage would you like? We have still water and sparkling water.",
+        highlights: ["beverage", "menu", "still water", "sparkling water"],
+        receiptItem: { name: "Still Water (Bottle)", tag: "Beverage", price: 0.00 },
+        options: [
+          {
+            text: "I'd like a glass of still water, please.",
+            correct: true,
+            waiterReaction: "“Wonderful choice! I will bring your still water right away.”",
+            explanation: "Perfect! After 'I'd like', name the drink clearly and add 'please' at the end."
+          },
+          {
+            text: "Bring me still water.",
+            correct: false,
+            waiterReaction: "“Right away...” (Too direct!).",
+            explanation: "Avoid imperatives like 'Bring me' in restaurants. Always use 'I'd like...' or 'Could I have...?'."
+          },
+          {
+            text: "I'd like to ordering still water, please.",
+            correct: false,
+            waiterReaction: "“One still water coming up!”",
+            explanation: "Grammar tip: After 'I'd like to', use the base verb without -ing: 'I'd like to order' (or simply 'I'd like still water')."
+          }
+        ]
+      },
+      {
+        id: 3,
+        badge: "Round 3 of 8 • Starter & Sold Out",
+        iconKey: "starter",
+        speaker: "Waiter",
+        context: "The tomato soup is finished! Ask the waiter to recommend another starter.",
+        speech: "I am sorry, our tomato soup is sold out today! Would you like another starter? I can recommend our crispy bruschetta.",
+        highlights: ["sold out", "starter", "recommend"],
+        receiptItem: { name: "Crispy Tomato Bruschetta", tag: "Starter", price: 8.00 },
+        options: [
+          {
+            text: "What do you recommend for a dessert then?",
+            correct: false,
+            waiterReaction: "“A dessert before your main meal? Are you sure?”",
+            explanation: "Vocabulary check: A dish before the main meal is a 'starter'. A 'dessert' is sweet food at the end!"
+          },
+          {
+            text: "No problem! Could you recommend another starter? I'd like the bruschetta, please.",
+            correct: true,
+            waiterReaction: "“Great! Our bruschetta is fresh and delicious!”",
+            explanation: "Excellent! 'Could you recommend...?' + 'I'd like...' sounds very natural and polite."
+          },
+          {
+            text: "Shall I recommend you the bruschetta for starter?",
+            correct: false,
+            waiterReaction: "“Haha, usually I recommend dishes to guests!”",
+            explanation: "'Shall I...?' means 'Do you want me to...?'. When asking the waiter for advice, say 'Could you recommend...?'."
+          }
+        ]
+      },
+      {
+        id: 4,
+        badge: "Round 4 of 8 • Main Course & Allergy",
+        iconKey: "main",
+        speaker: "Waiter",
+        context: "Order the grilled salmon with a side dish of vegetables, and ask about nut allergies.",
+        speech: "What would you like for your main course? Our grilled salmon comes with a side dish of vegetables. Are you allergic to anything?",
+        highlights: ["main course", "side dish", "allergic"],
+        receiptItem: { name: "Grilled Salmon & Veggies", tag: "Main course + Side dish", price: 22.00 },
+        options: [
+          {
+            text: "My friend is allergic to nuts. Could we have the grilled salmon with vegetables without any nuts, please?",
+            correct: true,
+            waiterReaction: "“Thank you for telling me! There are no nuts in this dish.”",
+            explanation: "Spot on! Remember the preposition: 'allergic TO nuts', plus the polite request 'Could we have...?'."
+          },
+          {
+            text: "Give us grilled salmon. She has allergy on nuts.",
+            correct: false,
+            waiterReaction: "“Okay, I will tell the chef...”",
+            explanation: "Use 'Could we have' instead of 'Give us', and say 'allergic to nuts' (not 'on nuts')."
+          },
+          {
+            text: "We would like main course, and shall we allergic to nuts?",
+            correct: false,
+            waiterReaction: "“I'm sorry, I didn't understand that question...”",
+            explanation: "'Shall we' is only used before an action verb ('Shall we order...?'), not before an adjective like 'allergic'."
+          }
+        ]
+      },
+      {
+        id: 5,
+        badge: "Round 5 of 8 • Cutlery & Napkin",
+        iconKey: "cutlery",
+        speaker: "Waiter",
+        context: "The food arrives, but there are no forks, knives, or napkins on your table.",
+        speech: "Here is your bruschetta and grilled salmon! Enjoy your meal! Do you need anything else?",
+        highlights: ["cutlery", "napkin"],
+        receiptItem: { name: "Clean Cutlery & Napkins", tag: "Free Service", price: 0.00 },
+        options: [
+          {
+            text: "Hey! You forgot the cutlery! Bring a napkin!",
+            correct: false,
+            waiterReaction: "“Oh, my apologies, I will get them right now!”",
+            explanation: "Even when something is missing, stay polite: start with 'Excuse me, could I have...?'."
+          },
+          {
+            text: "Excuse me, could I have some cutlery and a napkin, please?",
+            correct: true,
+            waiterReaction: "“Of course! Here are clean forks, knives, and napkins. Bon appétit!”",
+            explanation: "Perfect! 'Excuse me, could I have some cutlery and a napkin, please?' is polite and clear."
+          },
+          {
+            text: "I'd like to cutlery and napkin, please.",
+            correct: false,
+            waiterReaction: "“Sure, here you go!”",
+            explanation: "After 'I'd like to', you need a verb ('I'd like to get...'). Before a noun, say 'I'd like some cutlery' without 'to'."
+          }
+        ]
+      },
+      {
+        id: 6,
+        badge: "Round 6 of 8 • Sharing Dessert",
+        iconKey: "dessert",
+        speaker: "Waiter",
+        context: "Suggest sharing a cheesecake with your friend politely.",
+        speech: "Would you like to see the dessert menu? Today we have homemade cheesecake and chocolate cake.",
+        highlights: ["dessert", "menu"],
+        receiptItem: { name: "Homemade Cheesecake", tag: "Dessert (Shared)", price: 9.00 },
+        options: [
+          {
+            text: "Shall we share a cheesecake, please?",
+            correct: true,
+            waiterReaction: "“Sharing is a lovely idea! I will bring one homemade cheesecake with two spoons.”",
+            explanation: "Awesome! 'Shall we share...?' is the best phrase to suggest sharing food together."
+          },
+          {
+            text: "Could I share a cheesecake? We want cheesecake.",
+            correct: false,
+            waiterReaction: "“One cheesecake coming up.”",
+            explanation: "Use 'Shall we share...?' to suggest a joint idea, and say 'We'd like' instead of 'We want'."
+          },
+          {
+            text: "Shall I share a cheesecake? Can we to order dessert?",
+            correct: false,
+            waiterReaction: "“Certainly, which dessert would you like?”",
+            explanation: "Never use 'to' after 'Can'! Say 'Can we order...?' without 'to'."
+          }
+        ]
+      },
+      {
+        id: 7,
+        badge: "Round 7 of 8 • Takeaway Coffee",
+        iconKey: "coffee",
+        speaker: "Waiter",
+        context: "You want to walk around the city now, so order a takeaway cappuccino.",
+        speech: "Would you like any coffee or tea after your dessert?",
+        highlights: ["dessert", "takeaway"],
+        receiptItem: { name: "Cappuccino (Takeaway)", tag: "To Go", price: 6.00 },
+        options: [
+          {
+            text: "Yes, give me a cappuccino takeaway.",
+            correct: false,
+            waiterReaction: "“Sure, one cappuccino to go.”",
+            explanation: "Good use of 'takeaway', but replace 'give me' with 'I'd like' or 'Can I have'."
+          },
+          {
+            text: "I'd like a cappuccino takeaway, please.",
+            correct: true,
+            waiterReaction: "“Of course! I will prepare a hot cappuccino takeaway for you right now.”",
+            explanation: "Spot on! 'I'd like a cappuccino takeaway, please.' is used every day in cafés abroad."
+          },
+          {
+            text: "Yes, I'd like a cappuccino sold out, please.",
+            correct: false,
+            waiterReaction: "“Haha, you don't want it sold out — then there is no coffee left!”",
+            explanation: "'Sold out' means no items are left. Coffee to go is called 'takeaway'."
+          }
+        ]
+      },
+      {
+        id: 8,
+        badge: "Round 8 of 8 • Asking for the Bill",
+        iconKey: "cash",
+        speaker: "Waiter",
+        context: "You are ready to pay and leave. Ask politely for the bill.",
+        speech: "Here is your takeaway coffee! Is there anything else I can get for you?",
+        highlights: ["takeaway", "bill", "cash", "by card"],
+        receiptItem: null,
+        options: [
+          {
+            text: "Could I have the bill, please?",
+            correct: true,
+            waiterReaction: "“Certainly! Here is your bill. The total is €45.00. Service is not included.”",
+            explanation: "Brilliant! 'Could I have the bill, please?' is the clearest, most polite way to finish your meal. Now let's open your wallet to pay!"
+          },
+          {
+            text: "No, give us the receipt right now.",
+            correct: false,
+            waiterReaction: "“Here is your bill first...”",
+            explanation: "Before paying, you ask for the 'bill' (not 'receipt'). And use 'Could I have...?' instead of 'Give us'."
+          },
+          {
+            text: "Shall we give you the bill, please?",
+            correct: false,
+            waiterReaction: "“Haha, I give the bill to you!”",
+            explanation: "The waiter brings the bill to you, so ask: 'Could I have the bill, please?'."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       APPLICATION STATE
+       ========================================================================== */
+    const state = {
+      step: 0, // 0..7 = Dialogue rounds, 8 = Wallet Pay, 9 = Cash Register, 10 = Wallet Tip, 11 = Victory
+      stars: 0,
+      answeredCurrent: false,
+      orderItems: [],
+      learnedPhrases: [],
+      selectedChangeNotes: [],
+      tipAmount: 0
+    };
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const screenWelcome = document.getElementById("screen-welcome");
+    const screenGame = document.getElementById("screen-game");
+    const screenVictory = document.getElementById("screen-victory");
+
+    const viewDialogue = document.getElementById("view-dialogue");
+    const viewWalletPay = document.getElementById("view-wallet-pay");
+    const viewCashier = document.getElementById("view-cashier");
+    const viewWalletTip = document.getElementById("view-wallet-tip");
+
+    const roundCounterEl = document.getElementById("round-counter");
+    const starsCounterEl = document.getElementById("stars-counter");
+    const progressBarEl = document.getElementById("progress-bar");
+    const progressPercentEl = document.getElementById("progress-percent");
+
+    const sceneBadgeEl = document.getElementById("scene-badge");
+    const sceneContextEl = document.getElementById("scene-context");
+    const topicIconBoxEl = document.getElementById("topic-icon-box");
+    const speakerNameEl = document.getElementById("speaker-name");
+    const waiterSpeechEl = document.getElementById("waiter-speech");
+    const vocabToastEl = document.getElementById("vocab-toast");
+    const vocabToastTextEl = document.getElementById("vocab-toast-text");
+
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackPanelEl = document.getElementById("feedback-panel");
+    const feedbackTitleEl = document.getElementById("feedback-title");
+    const waiterReactionEl = document.getElementById("waiter-reaction");
+    const grammarRuleNoteEl = document.getElementById("grammar-rule-note");
+    const btnNextLabelEl = document.getElementById("btn-next-label");
+
+    const receiptItemsEl = document.getElementById("receipt-items");
+    const receiptTotalEl = document.getElementById("receipt-total");
+    const receiptTipRowEl = document.getElementById("receipt-tip-row");
+    const receiptTipAmountEl = document.getElementById("receipt-tip-amount");
+
+    /* ==========================================================================
+       HELPERS
+       ========================================================================== */
+    function formatEuro(amount) {
+      return "€" + amount.toFixed(2);
+    }
+
+    function calculateMealTotal() {
+      return state.orderItems.reduce((sum, item) => sum + item.price, 0);
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function updateHUD() {
+      const totalStages = 11;
+      const currentStageNum = Math.min(state.step + 1, totalStages);
+      roundCounterEl.textContent = `${currentStageNum} / ${totalStages}`;
+      starsCounterEl.textContent = `${state.stars} / 24`;
+
+      const pct = Math.round((state.step / totalStages) * 100);
+      progressBarEl.style.width = `${pct}%`;
+      progressPercentEl.textContent = `${pct}%`;
+    }
+
+    function renderReceipt() {
+      if (state.orderItems.length === 0) {
+        receiptItemsEl.innerHTML = `
+          <li class="receipt-empty">
+            Your receipt is empty.<br />Order food and drinks in the dialogue! 🍽️
+          </li>
+        `;
+      } else {
+        receiptItemsEl.innerHTML = state.orderItems
+          .map(
+            (item) => `
+            <li class="receipt-item">
+              <div>
+                <span class="receipt-item-name">${item.name}</span>
+                <span class="receipt-item-tag">${item.tag}</span>
+              </div>
+              <span class="receipt-item-price">${item.price === 0 ? "FREE" : formatEuro(item.price)}</span>
+            </li>
+          `
+          )
+          .join("");
+      }
+
+      const mealTotal = calculateMealTotal();
+      if (state.tipAmount > 0) {
+        receiptTipRowEl.style.display = "flex";
+        receiptTipAmountEl.textContent = formatEuro(state.tipAmount);
+      } else {
+        receiptTipRowEl.style.display = "none";
+      }
+
+      receiptTotalEl.textContent = formatEuro(mealTotal + state.tipAmount);
+    }
+
+    function renderHighlightedSpeech(text, highlights) {
+      let html = text;
+      const sortedTerms = [...highlights].sort((a, b) => b.length - a.length);
+
+      sortedTerms.forEach((term) => {
+        const regex = new RegExp(`\\b(${escapeRegExp(term)})\\b`, "gi");
+        html = html.replace(
+          regex,
+          `<span class="vocab-term" data-term="${term.toLowerCase()}" tabindex="0" role="button">$1</span>`
+        );
+      });
+
+      waiterSpeechEl.innerHTML = html;
+
+      waiterSpeechEl.querySelectorAll(".vocab-term").forEach((el) => {
+        el.addEventListener("click", () => {
+          waiterSpeechEl.querySelectorAll(".vocab-term").forEach((t) => t.classList.remove("active"));
+          el.classList.add("active");
+          const key = el.getAttribute("data-term");
+          const definition = VOCAB_GLOSSARY[key] || "Useful restaurant word!";
+          vocabToastEl.classList.remove("empty");
+          vocabToastTextEl.textContent = "📖 " + definition;
+        });
+      });
+    }
+
+    function renderTopicIcon(iconKey) {
+      const asset = DRIVE_ASSETS[iconKey] || DRIVE_ASSETS.waiter;
+      topicIconBoxEl.className = "topic-icon-box" + (asset.stripMode === "white" ? " is-light-bg" : "");
+      topicIconBoxEl.innerHTML = `
+        <img
+          class="drive-asset"
+          data-drive-id="${asset.id}"
+          data-strip-mode="${asset.stripMode}"
+          data-fallback="${iconKey}"
+          alt=""
+        />
+      `;
+      const imgEl = topicIconBoxEl.querySelector("img.drive-asset");
+      if (imgEl) bindDriveImage(imgEl);
+    }
+
+    function showOnlySubView(viewEl) {
+      [viewDialogue, viewWalletPay, viewCashier, viewWalletTip].forEach((el) => {
+        el.classList.add("hidden");
+      });
+      viewEl.classList.remove("hidden");
+    }
+
+    /* ==========================================================================
+       DIALOGUE ROUNDS (STEPS 0–7)
+       ========================================================================== */
+    function renderDialogueRound() {
+      showOnlySubView(viewDialogue);
+      const round = GAME_ROUNDS[state.step];
+      state.answeredCurrent = false;
+
+      vocabToastEl.classList.add("empty");
+      vocabToastTextEl.textContent =
+        "Click on any highlighted word above to see its simple definition.";
+
+      sceneBadgeEl.textContent = round.badge;
+      sceneContextEl.textContent = "📍 " + round.context;
+      speakerNameEl.textContent = round.speaker;
+      renderTopicIcon(round.iconKey);
+      renderHighlightedSpeech(round.speech, round.highlights);
+
+      const letters = ["A", "B", "C"];
+      optionsListEl.innerHTML = "";
+      round.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.type = "button";
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-content">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleOptionSelect(opt, btn, round));
+        optionsListEl.appendChild(btn);
+      });
+
+      feedbackPanelEl.className = "feedback-panel";
+      btnNextLabelEl.textContent =
+        state.step === GAME_ROUNDS.length - 1
+          ? "Open Wallet to Pay (€45.00)"
+          : "Next Round";
+
+      updateHUD();
+    }
+
+    function handleOptionSelect(selectedOpt, clickedBtn, round) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const allButtons = optionsListEl.querySelectorAll(".option-btn");
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (round.options[idx].correct) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedOpt.correct) {
+        state.stars += 3;
+        feedbackPanelEl.className = "feedback-panel visible is-correct";
+        feedbackTitleEl.innerHTML = "✅ Awesome! +3 Politeness Stars ⭐";
+      } else {
+        clickedBtn.classList.add("wrong");
+        state.stars += 1;
+        feedbackPanelEl.className = "feedback-panel visible is-wrong";
+        feedbackTitleEl.innerHTML = "⚠️ You can sound even more polite (+1 Star)";
+      }
+
+      if (round.receiptItem) {
+        state.orderItems.push(round.receiptItem);
+        renderReceipt();
+      }
+
+      const politeOption = round.options.find((o) => o.correct);
+      if (politeOption) {
+        state.learnedPhrases.push(politeOption.text);
+      }
+
+      waiterReactionEl.textContent = selectedOpt.waiterReaction;
+      grammarRuleNoteEl.innerHTML = `<strong>💡 Simple Rule:</strong> ${selectedOpt.explanation}`;
+
+      updateHUD();
+    }
+
+    /* ==========================================================================
+       FINALE STAGE 1: WALLET PAY SCENE (STEP 8)
+       ========================================================================== */
+    function initWalletPayStage() {
+      state.step = 8;
+      updateHUD();
+      showOnlySubView(viewWalletPay);
+
+      const scriptBox = document.getElementById("wallet-pay-script");
+      const actionBox = document.getElementById("wallet-pay-action");
+      scriptBox.classList.add("hidden");
+      actionBox.classList.add("hidden");
+
+      const notes = document.querySelectorAll("#pay-banknotes-fan .banknote-card");
+      notes.forEach((note) => {
+        note.classList.remove("pulled", "shake");
+        note.onclick = () => {
+          const val = Number(note.getAttribute("data-value"));
+
+          scriptBox.classList.remove("hidden");
+          if (val === 100) {
+            notes.forEach((n) => n.classList.remove("pulled", "shake"));
+            note.classList.add("pulled");
+            scriptBox.classList.remove("warning");
+            document.getElementById("wallet-pay-role").textContent = "You (Guest)";
+            document.getElementById("wallet-pay-line").textContent =
+              "“I can only give 100 euros. Could I pay with this, please?”";
+            actionBox.classList.remove("hidden");
+          } else {
+            notes.forEach((n) => n.classList.remove("pulled"));
+            note.classList.remove("shake");
+            void note.offsetWidth;
+            note.classList.add("shake");
+            scriptBox.classList.add("warning");
+            document.getElementById("wallet-pay-role").textContent = "Not Enough Money";
+            document.getElementById("wallet-pay-line").textContent =
+              "“That is not enough for €45.00! Try a bigger note.”";
+            actionBox.classList.add("hidden");
+          }
+        };
+      });
+    }
+
+    /* ==========================================================================
+       FINALE STAGE 2: CASH REGISTER CHANGE SCENE (STEP 9)
+       ========================================================================== */
+    function initCashierStage() {
+      state.step = 9;
+      state.selectedChangeNotes = [];
+      updateHUD();
+      showOnlySubView(viewCashier);
+
+      document.getElementById("cashier-feedback").classList.add("hidden");
+      document.getElementById("btn-confirm-change").classList.remove("hidden");
+      document.getElementById("btn-reset-change").classList.remove("hidden");
+      document.getElementById("btn-to-tip").classList.add("hidden");
+      renderChangeTray();
+    }
+
+    function renderChangeTray() {
+      const trayEl = document.getElementById("change-tray");
+      const counterPill = document.getElementById("change-counter-pill");
+      const sum = state.selectedChangeNotes.reduce((a, b) => a + b, 0);
+
+      counterPill.textContent = `Your Change: €${sum.toFixed(2)}`;
+
+      if (state.selectedChangeNotes.length === 0) {
+        trayEl.innerHTML = `<span style="color: var(--coffee-light); font-size: 0.86rem;">Click the banknotes in the cash register above to collect €55.00 change...</span>`;
+      } else {
+        trayEl.innerHTML = state.selectedChangeNotes
+          .map((val) => `<span class="tray-note-chip v${val}">€${val}</span>`)
+          .join("");
+      }
+    }
+
+    document.querySelectorAll(".drawer-hotspot").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!document.getElementById("btn-to-tip").classList.contains("hidden")) return;
+        btn.classList.remove("tapped");
+        void btn.offsetWidth;
+        btn.classList.add("tapped");
+        const val = Number(btn.getAttribute("data-note"));
+        state.selectedChangeNotes.push(val);
+        renderChangeTray();
+        document.getElementById("cashier-feedback").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("btn-reset-change").addEventListener("click", () => {
+      state.selectedChangeNotes = [];
+      renderChangeTray();
+      document.getElementById("cashier-feedback").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-change").addEventListener("click", () => {
+      const sum = state.selectedChangeNotes.reduce((a, b) => a + b, 0);
+      const fbBox = document.getElementById("cashier-feedback");
+      const fbRole = document.getElementById("cashier-feedback-role");
+      const fbLine = document.getElementById("cashier-feedback-line");
+
+      fbBox.classList.remove("hidden");
+
+      if (sum === 55) {
+        fbBox.classList.remove("warning");
+        fbRole.textContent = "Cashier";
+        const breakdown = state.selectedChangeNotes.map((n) => "€" + n).join(" + ");
+        fbLine.textContent = `“Great job! Here is your exact €55.00 change (${breakdown}) and your receipt!”`;
+        document.getElementById("btn-confirm-change").classList.add("hidden");
+        document.getElementById("btn-reset-change").classList.add("hidden");
+        document.getElementById("btn-to-tip").classList.remove("hidden");
+      } else if (sum < 55) {
+        fbBox.classList.add("warning");
+        fbRole.textContent = "Try Again";
+        fbLine.textContent = `“You collected €${sum}.00, which is too little! €100 − €45 = €55.00. Add more notes!”`;
+      } else {
+        fbBox.classList.add("warning");
+        fbRole.textContent = "Too Much Change";
+        fbLine.textContent = `“You collected €${sum}.00, which is too much! Click 'Reset' and select €55.00.”`;
+      }
+    });
+
+    /* ==========================================================================
+       FINALE STAGE 3: WALLET TIP SCENE (STEP 10 — €100 COMPLETELY REMOVED)
+       ========================================================================== */
+    function initWalletTipStage() {
+      state.step = 10;
+      updateHUD();
+      showOnlySubView(viewWalletTip);
+
+      const scriptBox = document.getElementById("wallet-tip-script");
+      const finishBox = document.getElementById("wallet-tip-finish");
+      scriptBox.classList.add("hidden");
+      finishBox.classList.add("hidden");
+
+      const notes = document.querySelectorAll("#tip-banknotes-fan .banknote-card");
+      notes.forEach((note) => {
+        note.classList.remove("pulled");
+        note.onclick = () => {
+          notes.forEach((n) => n.classList.remove("pulled"));
+          note.classList.add("pulled");
+          const val = Number(note.getAttribute("data-value"));
+
+          state.tipAmount = val;
+          renderReceipt();
+          scriptBox.classList.remove("hidden", "warning");
+          document.getElementById("wallet-tip-role").textContent = "You (Guest)";
+          document.getElementById("wallet-tip-line").textContent =
+            `“Here is a €${val} tip for you. Keep the change! Thank you!”`;
+          finishBox.classList.remove("hidden");
+        };
+      });
+    }
+
+    /* ==========================================================================
+       VICTORY SCREEN (STEP 11)
+       ========================================================================== */
+    function showVictoryScreen() {
+      state.step = 11;
+      updateHUD();
+      screenGame.classList.add("hidden");
+      screenVictory.classList.remove("hidden");
+
+      let rankTitle = "Polite Traveler 🌍";
+      if (state.stars >= 22) {
+        rankTitle = "Master of Restaurant Etiquette 👑";
+      } else if (state.stars >= 16) {
+        rankTitle = "Confident Guest Abroad ✨";
+      }
+
+      document.getElementById("final-rank-badge").textContent =
+        `${rankTitle} • ${state.stars} / 24 Stars ⭐`;
+
+      const victoryReceiptEl = document.getElementById("victory-receipt-list");
+      victoryReceiptEl.innerHTML = state.orderItems
+        .map(
+          (item) => `
+          <li class="receipt-item">
+            <div>
+              <span class="receipt-item-name">${item.name}</span>
+              <span class="receipt-item-tag">${item.tag}</span>
+            </div>
+            <span class="receipt-item-price">${item.price === 0 ? "FREE" : formatEuro(item.price)}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      const mealTotal = calculateMealTotal();
+      document.getElementById("victory-tip-price").textContent = formatEuro(state.tipAmount);
+      document.getElementById("victory-grand-total").textContent = formatEuro(mealTotal + state.tipAmount);
+
+      const finalPhrases = [
+        ...state.learnedPhrases,
+        "I can only give 100 euros. Could I pay with this, please?",
+        `Here is a €${state.tipAmount} tip for you. Keep the change! Thank you!`
+      ];
+
+      const phrasesEl = document.getElementById("victory-phrases-list");
+      phrasesEl.innerHTML = finalPhrases
+        .map((phrase) => `<li>“${phrase}”</li>`)
+        .join("");
+    }
+
+    /* ==========================================================================
+       GAME INITIALIZATION & EVENT LISTENERS
+       ========================================================================== */
+    function startGame() {
+      state.step = 0;
+      state.stars = 0;
+      state.answeredCurrent = false;
+      state.orderItems = [];
+      state.learnedPhrases = [];
+      state.selectedChangeNotes = [];
+      state.tipAmount = 0;
+
+      screenWelcome.classList.add("hidden");
+      screenVictory.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+
+      renderReceipt();
+      renderDialogueRound();
+    }
+
+    document.getElementById("btn-start").addEventListener("click", startGame);
+    document.getElementById("btn-restart").addEventListener("click", startGame);
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.step < GAME_ROUNDS.length - 1) {
+        state.step += 1;
+        renderDialogueRound();
+      } else {
+        initWalletPayStage();
+      }
+    });
+
+    document.getElementById("btn-hand-100").addEventListener("click", initCashierStage);
+    document.getElementById("btn-to-tip").addEventListener("click", initWalletTipStage);
+    document.getElementById("btn-finish-game").addEventListener("click", showVictoryScreen);
+  </script>
+</body>
+</html>
